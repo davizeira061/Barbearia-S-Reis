@@ -7,45 +7,31 @@
     <link rel="stylesheet" href="css/style.css">
     <!-- icones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="httpshttps://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <title>Barbearia S Reis</title>
 </head>
 
 <body>
-    <div class="container">
-        <div class="navbar-container">
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="img/Logo-Barbearia-S-Reais.png" alt="Barbearia-S-Reis">
+        </a>
 
-            <!-- Barra superior de navegação -->
-            <nav>
-                <a href="#">
-                    <img src="img/Logo-Barbearia-S-Reais.png" alt="Barbearia-S-Reis" class="logo">
-                </a>
-                <ul class="navbar-items">
-                    <!-- <li>
-                        <a href="#">Home</a>
-                    </li> -->
-                    <li>
-                        <a href="#precos">Preços</a>
-                    </li>
-                    <li>
-                        <a href="#loc">Local</a>
-                    </li>
-                    <li>
-                        <a href="#contact">Contato</a>
-                    </li>
-                    <!-- <li>
-                        <a href="#" class="default-btn">Entrar</a>
-                    </li> -->
-                </ul>
-            </nav>
+        <nav class="navbar">
+            <a href="#precos">Preços</a>
+            <a href="#loc">Local</a>
+            <a href="#contact">Contato</a>
+        </nav>
+
+        <div class="icons">
+            <div class="fas fa-bars" id="menu-btn"></div>
         </div>
+    </header>
         <!-- Conteudo principal da pag -->
         <main>
-            <div class="btn-topo">
-                <section>
-                    <a href="#" class="btn"></a>
-                </section>
-            </div>
             <div class="main-banner">
                 <h1>Barbearia S Reis</h1>
                 <p>O melhor dos cortes masculinos!</p>
@@ -144,11 +130,19 @@
 
 
         </main>
-        <footer>
-            <p>Barbearia S Reis @ 2023</p>
-        </footer>
-    </div>
+        <footer class="footer">
+            <div class="share">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+                <a href="#" class="fab fa-pinterest"></a>
+            </div>
 
+            <div class="credit">Barbearia S Reis @ 2023</div>
+        </footer>
+
+    <script src="js/script.js"></script>
     <script>
         document.getElementById("whatsapp-form").addEventListener("submit", function (event) {
             event.preventDefault();

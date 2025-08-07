@@ -1,467 +1,312 @@
+:root {
+    --main-color: #2cc76a;
+    --black: #13131a;
+    --bg: #010103;
+    --border: .1rem solid rgba(255, 255, 255, .3);
+}
+
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: .2s linear;
+}
+
 html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-padding-top: 9rem;
     scroll-behavior: smooth;
 }
 
-/* Geral */
-*{
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    box-sizing: border-box;
+html::-webkit-scrollbar {
+    width: .8rem;
 }
 
-h1,
-h2,
-h3 {
-    color: rgb(30, 48, 71);
+html::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-p {
-    color: rgb(102, 103, 104);
+html::-webkit-scrollbar-thumb {
+    background: #fff;
+    border-radius: 5rem;
 }
 
-/* NavBar */
-.navbar-container {
-    width: 100%;
-    height: 80px;
-    background-color: rgb(30, 48, 71);
-    padding: 0 2rem;
+body {
+    background: var(--bg);
 }
 
-.navbar {
-    position: relative;
-}
-
-.logo {
-    width: 80px;
-    /* margin-top: 15px; */
-}
-
-.logo:hover {
-    transition: 0.5s;
-    transform: scale(0.9);
-}
-
-.navbar-items {
-    position: absolute;
-    right: 0;
-    height: 80px;
-    line-height: 80px;
-    margin: 0;
-    display: inline-block;
-}
-
-.navbar-items li {
-    display: inline-block;
-    text-transform: uppercase;
-    margin-right: 35px;
-}
-
-.navbar-items a {
-    color: #fff;
-    text-decoration: none;
-    transition: 0.5s;
-}
-
-.navbar-items a:hover {
-    color: #ffffff;
-    padding: 10px;
-    background-color: #ffffff2a;
-    border-radius: 5px;
-}
-
-.default-btn {
-    padding: 15px 20px;
-    background-color: #2cc76a;
-    border-radius: 5px;
-}
-
-.navbar-items .default-btn:hover {
-    background-color: #008a37;
-    padding: 15px 20px;
-    color: #fff;
-}
-
-/* botão voltar ao topo da pagina */
-.btn {
+.header {
+    background: var(--bg);
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 7%;
+    border-bottom: var(--border);
     position: fixed;
-    bottom: 10px;
-    right: 10px;
-    width: 50px;
-    height: 50px;
-    background-color: #2cc76a;
-    text-decoration: none;
-    border-radius: 50%;
-}
-.btn::after {
-    content: "↑";
-    font-size: 32px;
-    font-weight: bold;
-    color: aliceblue;
-    transition: margin-top 250ms;
-}
-.btn:hover::after {
-    margin-top:-8px;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
 }
 
-/* main banner */
-.main-banner {
-    background-image: url(../img/um-homem-cortando-o-cabelo-em-uma-barbearia_188544-29283.avif);
-      background-size: cover;
-      background-position: center;
-    padding: 10rem 0;
+.header .logo img {
+    height: 6rem;
 }
 
-.main-banner h1,
-.main-banner p {
+.header .navbar a {
+    margin: 0 1rem;
+    font-size: 1.6rem;
     color: #fff;
-    text-align: center;
-    font-weight: bold;
-    text-shadow: #000 3px 2px 3px;
+}
+
+.header .navbar a:hover {
+    color: var(--main-color);
+    border-bottom: .1rem solid var(--main-color);
+    padding-bottom: .5rem;
+}
+
+.header .icons div {
+    color: #fff;
+    cursor: pointer;
+    font-size: 2.5rem;
+    margin-left: 2rem;
+}
+
+.header .icons div:hover {
+    color: var(--main-color);
+}
+
+#menu-btn {
+    display: none;
+}
+
+.main-banner {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: url(../img/um-homem-cortando-o-cabelo-em-uma-barbearia_188544-29283.avif) no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding: 0 7%;
 }
 
 .main-banner h1 {
-    font-size: 54px;
+    font-size: 6rem;
+    text-transform: uppercase;
+    color: #fff;
 }
 
-.main-banner p{
-    font-size: 32px;
+.main-banner p {
+    font-size: 2rem;
+    font-weight: lighter;
+    line-height: 1.8;
+    padding: 1rem 0;
+    color: #eee;
 }
 
-/* services */
-.services-container {
-    padding: 5rem 0;
+.services-container, .pricing-container, .search-container, .contact-container {
+    padding: 8rem 7%;
 }
 
 .services-container ul {
-    display: flex;
-    width: 90%;
-    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
+    list-style: none;
 }
 
 .services-container li {
-    flex: 1 1 200px;
-    list-style: none;
+    padding: 5rem;
     text-align: center;
-    padding: 20px;
+    border: var(--border);
 }
 
-.fas {
-    font-size: 60px;
-    margin-bottom: 15px;
+.services-container li i {
+    font-size: 5rem;
+    color: var(--main-color);
+    margin-bottom: 1.5rem;
 }
 
-.fa-scissors {
-    color: #2cc76a;
+.services-container li h3 {
+    font-size: 2rem;
+    color: #fff;
+    padding: 1rem 0;
 }
 
-.fa-rocket {
-    color: #ef3f29;
+.services-container li p {
+    font-size: 1.6rem;
+    color: #ccc;
+    line-height: 1.8;
 }
-
-.fa-comments {
-    color: #ef8f29;
-}
-
-.services-container h3 {
-    margin-bottom: 25px;
-}
-
-.services-container p {
-    line-height: 24px;
-}
-
-/* prices and plans */
 
 .pricing-container {
-    padding-bottom: 5rem;
     text-align: center;
 }
 
-.pricing-container h2 {
-    font-size: 36px;
-}
-
-.pricing-container p {
-    font-size: 20px;
+.pricing-container h2, .search-container h2, .contact-container h2 {
+    text-transform: uppercase;
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 3.5rem;
 }
 
 .plans-container {
-    display: flex;
-    justify-content: space-between; /* espaçat itens igualmente no espaço contido */
-    width: 90%;
-    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
 }
 
 .plan {
-    flex: 1;
-    max-width: 275px;
-    margin: 0 20px;
-}
-
-.plan:hover {
-    transition: 0.5s;
-    transform: scale(1.1);
-}
-
-.plan ul {
-    padding: 0;
-}
-
-.plan li {
-    list-style: none;
-    height: 50px;
-    line-height: 50px;
-    background-color: #e8e9ea;
-    color: #333;
-}
-
-.plan .price {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background-color: #2cc76a;
-    color: #fff;
     text-align: center;
-    line-height: 120px;
-    margin: 0 auto -50px;
-    font-size: 20px;
-    position: relative;
+    border: var(--border);
+    padding: 2rem;
 }
 
 .plan .plan-name {
-    text-transform: uppercase;
-    font-size: 20px;
-    font-weight: bold;
-    height: 150px;
+    font-size: 2.5rem;
     color: #fff;
-    background-color: rgb(30, 48, 71);
-    padding: 50px 4px;
-    border-radius: 20px;
+    padding: .5rem 0;
 }
 
-.plan .plan-btn {
-    background-color: #2cc76a;
-    color: #fff;
-    font-size: 24px;
-    height: 75px;
-    line-height: 75px;
-    cursor: pointer;
+.plan .price {
+    font-size: 4rem;
+    color: var(--main-color);
+    padding: .5rem 0;
 }
 
-/* search */
+.plan ul {
+    padding: 1rem 0;
+    list-style: none;
+}
+
+.plan ul li {
+    font-size: 1.6rem;
+    color: #ccc;
+    line-height: 1.8;
+}
+
 .search-container {
-    background-color: rgb(30, 48, 71);
     text-align: center;
-    padding: 3rem 0;
 }
 
-iframe {
-    width: 90%;
+.search-container iframe {
+    width: 100%;
+    border-radius: .5rem;
 }
 
-.search-container h2 {
-    color: #fff;
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.search-container p {
-    color: #d5d5d5;
-    font-size: 24px;
-    margin-bottom: 25px;
-}
-
-.search-container input {
-    display: flex;
-    border: none;
-    border-radius: 5px;
-    margin: 0 auto;
-}
-
-.search-container input[type="text"] {
-    width: 60%;
-    padding: 20px;
-    font-size: 20px;
-    margin-bottom: 25px;
-}
-
-/* .search-container input[type="submit"] {
-    background-color: #2cc76a;
-    padding: 15px 30px;
-    color: #fff;
-    font-size: 24px;
-    cursor: pointer;
-    opacity: 0.8;
-}
-
-.search-container input[type="submit"]:hover {
-    opacity: 1;
-} */
-
-/* contact */
-.contact-container {
+.contact-container form {
+    max-width: 70rem;
+    margin: 1rem auto;
     text-align: center;
-    padding: 5rem 0 2rem 0;
-}
-
-.contact-container h2 {
-    font-size: 36px;
-    margin-bottom: 15px;
-}
-
-.contact-container p {
-    font-size: 20px;
-    margin-bottom: 40px;
 }
 
 .contact-container input, .contact-container textarea {
-    resize: none;
-    width: 90%;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    margin: 0 10px 20px;
-}
-
-.contact-container textarea {
-    height: 100px;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.6rem;
+    color: #fff;
+    background: var(--bg);
+    border-radius: .5rem;
+    margin: .7rem 0;
+    border: var(--border);
 }
 
 .contact-container input[type="submit"] {
-    display: block;
-    margin: 0 auto;
-    background-color: #2cc76a;
-    color: #fff;
+    background-color: var(--main-color);
     cursor: pointer;
-    opacity: 0.8;
 }
 
-.contact-container input[type="submit"]:hover {
-    opacity: 1;
-}
-
-footer {
+.footer {
+    background: var(--black);
     text-align: center;
-    font-weight: bold;
-    margin: 40px 0 80px;
 }
 
-/* responsividade */
-
-/* small laptops a partir de 1100px */
-@media (max-width: 1100px) {
-    .plans-container {
-        width: 95%;
-    }
-
-    .plan {
-        margin: 0 5px;
-    }
-
-    .plan li {
-        height: 150px;
-    }
+.footer .share {
+    padding: 1rem 0;
 }
 
-/* tablet 900px */
-@media (max-width: 900px) {
-    .main-banner p {
-        padding: 0 6rem;
+.footer .share a {
+    height: 5rem;
+    width: 5rem;
+    line-height: 5rem;
+    font-size: 2rem;
+    color: #fff;
+    border: var(--border);
+    margin: .3rem;
+    border-radius: 50%;
+}
+
+.footer .share a:hover {
+    background-color: var(--main-color);
+}
+
+.footer .credit {
+    font-size: 2rem;
+    color: #fff;
+    font-weight: lighter;
+    padding: 1.5rem;
+}
+
+@media (max-width:991px) {
+    html {
+        font-size: 55%;
     }
 
-    .plans-container {
-        flex-direction: column;
-        width: 90%;
+    .header {
+        padding: 1.5rem 2rem;
     }
-    .plan {
-        width: 100%;
-        max-width: 100%;
-        padding: 2%;
-    }
-    
-    .plan .plan-name {
-        height: 20px;
-    }
-    
-    #msg {
-        height: 100px;
+
+    .services-container, .pricing-container, .search-container, .contact-container {
+        padding: 2rem;
     }
 }
 
-/* celular 576px*/
-@media (max-width: 576px) {
-    .navbar-items {
-        font-size: 15px;
-        margin-left: 10px;
+@media (max-width:768px) {
+    #menu-btn {
+        display: inline-block;
     }
 
-    .main-banner h1{
-        font-size: 50px;
+    .header .navbar {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        background: #fff;
+        width: 30rem;
+        height: calc(100vh - 9.5rem);
     }
 
-    .main-banner p{
-        font-size: 25px;
-        margin-top: 20px;
+    .header .navbar.active {
+        right: 0;
     }
 
-    .services-container ul {
-        flex-direction: column;
+    .header .navbar a {
+        color: var(--black);
+        display: block;
+        margin: 1.5rem;
+        padding: .5rem;
+        font-size: 2rem;
     }
 
-    .plans-container {
-        flex-direction: column;
-        width: 90%;
+    .main-banner {
+        background-position: left;
+        justify-content: center;
+        text-align: center;
+        padding: 0 2rem;
     }
 
-    .plan {
-        width: 100%;
-        max-width: 100%;
-        padding: 2%;
-    }
-
-    #msg {
-        height: 150px;
-    }
-
-    .search-container h2 {
-        font-size: 32px;
-    }
-
-    .search-container p {
-        font-size: 20px;
-    }
-
-    .search-container input[type="text"] {
-        font-size: 11px;
+    .main-banner h1 {
+        font-size: 5rem;
     }
 }
 
-/* celular 375px */
-@media (max-width: 375px) {
-    .navbar-items {
-        font-size: 12px;
+@media (max-width:450px) {
+    html {
+        font-size: 50%;
     }
-
-    .logo {
-        margin-left: -10px;
-    }
-
-    .navbar-items li {
-        margin-right: 20px;
-    }
-
-    .main-banner h1{
-        font-size: 40px;
-    }
-
-    .main-banner p{
-        font-size: 20px;
-        margin-top: 20px;
-    }
-
 }
